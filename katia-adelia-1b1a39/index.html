@@ -66,6 +66,15 @@ section{margin-top:72px}
 .route .p{font-family:var(--serif);font-size:22px;line-height:1.05;padding-right:10px}
 .route .d{font-size:12px;color:var(--creme-2)}
 .route li.end::after{background:transparent;border:2px solid var(--amarelo)}
+/* Dica de arrastar na rota (aparece só quando a rota não cabe na tela) */
+.route-wrap{position:relative}
+.route-wrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:56px;background:linear-gradient(90deg,rgba(54,60,56,0),var(--verde));pointer-events:none;opacity:0;transition:opacity .3s}
+.route-wrap.more::after{opacity:1}
+.swipe{display:none;align-items:center;gap:8px;margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amarelo)}
+.swipe.on{display:flex}
+.swipe .arr{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.swipe .arr{animation:none}}
 
 /* Hotéis */
 .hotels{display:flex;flex-direction:column;gap:14px}
@@ -200,13 +209,16 @@ footer img{width:60px;display:block;margin:0 auto 10px}
 
   <section id="rota">
     <div class="sh"><span class="eyb">15 noites · 3 destinos</span><h2>A rota</h2></div>
-    <ol class="route">
+    <div class="route-wrap" id="route-wrap">
+    <ol class="route" id="route">
       <li><div class="n">Embarque</div><div class="p">Rio de Janeiro</div><div class="d">19/03</div></li>
       <li><div class="n">4 noites</div><div class="p">Maldivas</div><div class="d">20–24/03</div></li>
       <li><div class="n">6 noites</div><div class="p">Singapura</div><div class="d">24–30/03</div></li>
       <li><div class="n">5 noites</div><div class="p">Doha</div><div class="d">30/03–04/04</div></li>
       <li class="end"><div class="n">Chegada</div><div class="p">Rio de Janeiro</div><div class="d">05/04</div></li>
     </ol>
+    </div>
+    <div class="swipe" id="swipe"><span>Arraste para ver a rota toda</span><span class="arr">→</span></div>
   </section>
 
   <section id="hoteis">
@@ -488,6 +500,17 @@ footer img{width:60px;display:block;margin:0 auto 10px}
   else if (d === 1) { el.textContent = '1'; lb.textContent = 'dia para o embarque'; }
   else if (now <= end) { el.textContent = 'Boa'; lb.textContent = 'viagem!'; }
   else { el.textContent = '18'; lb.textContent = 'dias de viagem'; }
+  (function(){
+    var r = document.getElementById('route'), w = document.getElementById('route-wrap'), h = document.getElementById('swipe');
+    if (!r) return;
+    var upd = function(){
+      var over = r.scrollWidth > r.clientWidth + 4;
+      var end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 4;
+      w.classList.toggle('more', over && !end);
+      h.classList.toggle('on', over && !end);
+    };
+    r.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+  })();
   document.querySelectorAll('.copy').forEach(function(b){
     b.addEventListener('click', function(){
       var t = b.getAttribute('data-copy');
