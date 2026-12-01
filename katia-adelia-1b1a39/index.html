@@ -66,6 +66,10 @@ section{margin-top:72px}
 .route .p{font-family:var(--serif);font-size:22px;line-height:1.05;padding-right:10px}
 .route .d{font-size:12px;color:var(--creme-2)}
 .route li.end::after{background:transparent;border:2px solid var(--amarelo)}
+/* Aviso de saída de casa */
+.alert{display:flex;gap:14px;align-items:flex-start;background:var(--magenta);color:var(--creme);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.alert b.t{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;color:var(--amarelo)}
+.alert .ic{flex:none;font-size:22px;line-height:1}
 /* Dica de arrastar na rota (aparece só quando a rota não cabe na tela) */
 .route-wrap{position:relative}
 .route-wrap::after{content:"";position:absolute;top:0;right:0;bottom:6px;width:56px;background:linear-gradient(90deg,rgba(54,60,56,0),var(--verde));pointer-events:none;opacity:0;transition:opacity .3s}
@@ -229,6 +233,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
 
   <section id="voos">
     <div class="sh"><span class="eyb">Emirates · localizador 2JB3QS</span><h2>Voos</h2></div>
+    <div class="alert"><span class="ic">⏰</span><div><b class="t">Atenção: vocês saem de casa no dia 18/03</b>O voo para Dubai decola às 03:45 da madrugada do dia 19. Para chegar ao aeroporto do Galeão com 3 horas de antecedência, vocês precisam sair de casa na noite de quinta-feira, 18 de março.</div></div>
     <div class="cards">
       <div class="gcard">
         <div class="date">19 mar<small>Sexta</small></div>
@@ -313,7 +318,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
       <img class="chapter-img" src="/assets/maldivas/capa.jpg" alt="Caiaques sobre a água turquesa das Maldivas">
       <h3 class="ct">Maldivas</h3>
       <ol class="days">
-        <li class="day"><div class="dn">Dia 1<small>19/03</small></div><div><h4>Embarque no Rio de Janeiro</h4><p>Voo das 03:45 para Dubai · chegada às 00:35 do dia 20 e conexão no aeroporto</p></div></li>
+        <li class="day"><div class="dn">Dia 1<small>19/03</small></div><div><h4>Embarque no Rio de Janeiro</h4><p>Atenção: saída de casa na noite do dia 18, porque o voo para Dubai decola às 03:45 da madrugada do dia 19 · chegada às 00:35 do dia 20 e conexão no aeroporto</p></div></li>
         <li class="day"><div class="dn">Dia 2<small>20/03</small></div><div><h4>Chegada às Maldivas</h4><p>Voo das 04:15 para Malé · chegada às 09:25 · traslado incluído até o Siyam World · check-in</p></div></li>
         <li class="day"><div class="dn">Dias 3 a 5<small>21 a 23/03</small></div><div><h4>Dias livres no resort</h4><p>Bangalô sobre o mar com piscina privativa, com Premium All-Inclusive 24h</p></div></li>
         <li class="day"><div class="dn">Dia 6<small>24/03</small></div><div><h4>Até logo, Maldivas</h4><p>Check-out · traslado incluído até o aeroporto de Malé · voo das 12:55 para Singapura · chegada às 20:45</p></div></li>
@@ -414,6 +419,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
         <div class="lab">Antes de embarcar</div>
         <ul class="dots">
           <li>Tomem a vacina da febre amarela com pelo menos 10 dias de antecedência e levem o Certificado Internacional de Vacinação (CIVP): as Maldivas exigem de quem sai do Brasil, e Singapura e Catar também podem pedir.</li>
+          <li>Programem a saída de casa para a noite de 18 de março: o voo decola às 03:45 da madrugada do dia 19, e o ideal é chegar ao Galeão por volta da meia-noite.</li>
           <li>Confiram se os passaportes têm validade de pelo menos 6 meses a partir da viagem.</li>
           <li>Façam a declaração das Maldivas (IMUGA) e o SG Arrival Card de Singapura nos prazos indicados acima.</li>
           <li>Deixem os bilhetes e vouchers desta página baixados no celular, para consultar sem internet.</li>
