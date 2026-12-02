@@ -65,6 +65,15 @@ section{margin-top:72px}
 .route .p{font-family:var(--serif);font-size:22px;line-height:1.05;padding-right:10px}
 .route .d{font-size:12px;color:var(--creme-2)}
 .route li.end::after{background:transparent;border:2px solid var(--amarelo)}
+@media (max-width:620px){
+  .route{flex-direction:column;overflow:visible;padding:0}
+  .route li{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:0 0 16px 30px}
+  .route li::before{top:16px;bottom:0;left:6px;right:auto;width:2px;height:auto}
+  .route li::after{top:6px}
+  .route .p{grid-column:1;grid-row:1 / span 2;align-self:center}
+  .route .n{grid-column:2;grid-row:1;text-align:right}
+  .route .d{grid-column:2;grid-row:2;text-align:right}
+}
 
 /* Hotéis */
 .hotels{display:flex;flex-direction:column;gap:14px}
