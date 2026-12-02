@@ -175,6 +175,9 @@ ul.dots li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;hei
 footer{text-align:center;font-size:12px;color:var(--creme-2);padding-block:44px 52px}
 footer img{width:60px;display:block;margin:0 auto 10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.alert{display:flex;gap:14px;align-items:flex-start;background:var(--magenta);color:var(--creme);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+.alert b.t{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;color:var(--amarelo)}
+.alert .ic{flex:none;font-size:22px;line-height:1}
 </style>
 <div class="hero">
   <img class="bg" src="/assets/africa-do-sul/capa.jpg" alt="Girafas ao pôr do sol na savana">
@@ -219,6 +222,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
   <section id="voos">
     <div class="sh"><span class="eyb">Classe econômica · com bagagem despachada</span><h2>Voos</h2></div>
     <div class="gcard" style="margin-bottom:14px;grid-template-columns:minmax(0,1fr) auto"><div><span class="eyb">Localizador LATAM</span><h3 style="font-family:var(--bebas);letter-spacing:.06em;font-size:34px;color:var(--amarelo)">COWPSL</h3><p>Bilhetes dos 4 passageiros, ida em 25/12 e volta em 08/01.</p></div><span></span></div>
+    <div class="alert"><span class="ic">⏰</span><div><b class="t">Atenção: em 02/01 a saída é de madrugada</b>O voo para Joanesburgo decola às 07:00. Para chegar ao aeroporto de Cape Town com 2 horas de antecedência, vocês precisam sair do apartamento por volta das 4h45. Deixem as malas prontas e o Uber combinado na noite de 01/01.</div></div>
     <div class="cards">
       <div class="gcard">
         <div class="date">25 dez<small>Sexta</small></div>
@@ -308,7 +312,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
         <li class="day"><div class="dn">Dia 5<small>29/12</small></div><div><h4>Dia livre em Cape Town</h4></div></li>
         <li class="day"><div class="dn">Dia 6<small>30/12</small></div><div><h4>Jantar em Camps Bay</h4><p>Dia livre · 19:00 · jantar reservado no Bilboa Restaurant, em Camps Bay, para 4 pessoas</p></div></li>
         <li class="day"><div class="dn">Dia 7<small>31/12</small></div><div><h4>Réveillon no V&amp;A Waterfront</h4><p>Dia livre · 19:00 · jantar de Réveillon reservado e pré-pago no Our Local V&amp;A Waterfront, mesa interna para 4 pessoas</p><a class="pill" style="margin-top:10px" href="https://drive.google.com/file/d/1_cB1ZhIleCjGAX0qY0VqianoflbY8ypO/view" target="_blank" rel="noopener">Reserva do Our Local ↗</a></div></li>
-        <li class="day"><div class="dn">Dia 8<small>01/01</small></div><div><h4>Dia livre em Cape Town</h4><p>Feliz Ano Novo! Vale deixar as malas prontas, porque a saída no dia seguinte é de madrugada.</p></div></li>
+        <li class="day"><div class="dn">Dia 8<small>01/01</small></div><div><h4>Último dia em Cape Town</h4><p>Feliz Ano Novo! Dia livre.</p><span class="sug">⏰ Amanhã a saída do apartamento é por volta das 4h45, para o voo das 07:00. Deixem as malas prontas e o Uber combinado ainda hoje.</span></div></li>
       </ol>
     </div>
 
