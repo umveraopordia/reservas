@@ -16,6 +16,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 #book{margin:0 auto}
 .pg{background:#363C38;overflow:hidden}
 .pg.blank{background:#363C38}
+.pg{container-type:inline-size}
+.xtra{position:absolute;left:6.6%;top:76%;display:flex;gap:2.2cqw;flex-wrap:wrap}
+.pg .xtra a{position:static;display:inline-block;border-radius:60px;padding:1.76cqw 3.5cqw;font:600 2.77cqw/1.2 'Jost',sans-serif;border:.32cqw solid #F7EFA3;color:#F7EFA3;text-decoration:none}
+.pg .xtra a.solid{background:#941C6F;border-color:#941C6F;color:#FBF6E9}
 .pg img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
 .pg a{position:absolute;display:block;border-radius:30px}
 .pg a:focus-visible{outline:3px solid var(--am)}
@@ -33,6 +37,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 <script>
 {
+const XTRA={5:'https://www.youtube.com/watch?v=7dm0pHjK7q0&t=47s',7:'https://www.youtube.com/watch?v=bcg_1lhXKWE&t=60s',9:'https://www.youtube.com/watch?v=ySE2z6VbjWQ'};
 const N=18, R=842/595, LINKS=[{"p":1,"x":7.06,"y":17.28,"w":85.97,"h":6.32,"g":2},{"p":1,"x":7.06,"y":23.61,"w":85.97,"h":6.32,"g":4},{"p":1,"x":7.06,"y":29.93,"w":85.97,"h":6.32,"g":6},{"p":1,"x":7.06,"y":36.26,"w":85.97,"h":6.32,"g":8},{"p":1,"x":7.06,"y":42.58,"w":85.97,"h":6.32,"g":10},{"p":1,"x":7.06,"y":48.91,"w":85.97,"h":6.32,"g":11},{"p":1,"x":7.06,"y":55.23,"w":85.97,"h":6.32,"g":12},{"p":1,"x":7.06,"y":61.56,"w":85.97,"h":6.32,"g":13},{"p":1,"x":7.06,"y":67.88,"w":85.97,"h":6.32,"g":14},{"p":1,"x":7.06,"y":74.21,"w":85.97,"h":6.32,"g":15},{"p":1,"x":7.06,"y":80.53,"w":85.97,"h":6.32,"g":17},{"p":2,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":3,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":4,"x":6.56,"y":86.41,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=7dm0pHjK7q0&t=47s"},{"p":4,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":5,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":6,"x":6.56,"y":86.41,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=bcg_1lhXKWE&t=60s"},{"p":6,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":7,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":8,"x":6.56,"y":85.61,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=ySE2z6VbjWQ"},{"p":8,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":9,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":10,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":11,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":12,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":13,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":14,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":15,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":16,"x":28.99,"y":62.8,"w":42.1,"h":7.22,"u":"https://wa.me/5521997528743?text=Ol%C3%A1%20Natalia!%20Vi%20o%20roteiro%20das%20Maldivas%20e%20quero%20conversar."},{"p":16,"x":30.88,"y":71.62,"w":38.32,"h":7.22,"u":"https://instagram.com/umveraopordia"},{"p":16,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":17,"x":6.56,"y":77.41,"w":42.86,"h":5.7,"u":"https://instagram.com/umveraopordia"},{"p":17,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1}];
 const book=document.getElementById('book');
 const vw=innerWidth, vh=innerHeight-64-24, two=vw>=760;
@@ -45,7 +50,7 @@ book.innerHTML=ORDER.map(i=>{
     const st=`left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%`;
     return l.u?`<a href="${l.u}" target="_blank" rel="noopener" style="${st}" aria-label="Abrir link"></a>`
               :`<a href="#" data-g="${POS(l.g)}" style="${st}" aria-label="Ir para a página ${l.g+1}"></a>`;
-  }).join('');
+  }).join('')+(XTRA[i]?`<div class="xtra"><a class="solid" href="${XTRA[i]}" target="_blank" rel="noopener">▶ Vídeo do resort</a><a href="https://instagram.com/umveraopordia" target="_blank" rel="noopener">Instagram @umveraopordia</a></div>`:'');
   return `<div class="pg" data-density="soft"><img src="p/${String(i+1).padStart(2,'0')}.jpg" alt="Página ${i+1}" ${i>3?'loading="lazy"':''}>${a}</div>`;
 }).join('');
 const pw=Math.floor(Math.min(two?(vw-48)/2:vw-24, vh/R));
