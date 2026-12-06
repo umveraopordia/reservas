@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maldivas e Dubai · Ângela</title>
+<style>
+/* VOICE: o próprio orçamento, folheado como revista. IDEA: livro impresso. PICTURE: as páginas do PDF. COLOUR/TYPE: verde-grafite e amarelo do PDF, Jost. LAYOUT: livro centralizado, controles embaixo. */
+:root{color-scheme:dark;--bg:#2C312D;--ink:#FBF6E9;--am:#F7EFA3;--mg:#941C6F}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 'Jost',system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=swap">
+</head><body>
+<style>
+#stage{height:calc(100% - 64px);display:flex;align-items:center;justify-content:center;padding:12px}
+#book{margin:0 auto}
+.pg{background:#363C38;overflow:hidden}
+.pg img{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.pg a{position:absolute;display:block;border-radius:30px}
+.pg a:focus-visible{outline:3px solid var(--am)}
+#bar{height:64px;display:flex;align-items:center;justify-content:center;gap:18px}
+#bar button{width:44px;height:44px;border-radius:50%;border:2px solid var(--am);background:none;color:var(--am);font-size:22px;cursor:pointer}
+#bar button:disabled{opacity:.3}
+#n{min-width:70px;text-align:center;font-weight:600;letter-spacing:.04em}
+#hint{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--mg);color:var(--ink);padding:10px 18px;border-radius:30px;font-size:14px;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--am);font-weight:600}
+</style>
+<div id="load">Abrindo o roteiro…</div>
+<div id="stage"><div id="book"></div></div>
+<div id="bar"><button id="pv" aria-label="Página anterior">‹</button><span id="n">1 / 18</span><button id="nx" aria-label="Próxima página">›</button></div>
+<div id="hint">Arraste o canto da página para folhear</div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+{
+const N=18, R=842/595, LINKS=[{"p":1,"x":7.06,"y":17.28,"w":85.97,"h":6.32,"g":2},{"p":1,"x":7.06,"y":23.61,"w":85.97,"h":6.32,"g":4},{"p":1,"x":7.06,"y":29.93,"w":85.97,"h":6.32,"g":6},{"p":1,"x":7.06,"y":36.26,"w":85.97,"h":6.32,"g":8},{"p":1,"x":7.06,"y":42.58,"w":85.97,"h":6.32,"g":10},{"p":1,"x":7.06,"y":48.91,"w":85.97,"h":6.32,"g":11},{"p":1,"x":7.06,"y":55.23,"w":85.97,"h":6.32,"g":12},{"p":1,"x":7.06,"y":61.56,"w":85.97,"h":6.32,"g":13},{"p":1,"x":7.06,"y":67.88,"w":85.97,"h":6.32,"g":14},{"p":1,"x":7.06,"y":74.21,"w":85.97,"h":6.32,"g":15},{"p":1,"x":7.06,"y":80.53,"w":85.97,"h":6.32,"g":17},{"p":2,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":3,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":4,"x":6.56,"y":86.41,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=7dm0pHjK7q0&t=47s"},{"p":4,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":5,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":6,"x":6.56,"y":86.41,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=bcg_1lhXKWE&t=60s"},{"p":6,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":7,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":8,"x":6.56,"y":85.61,"w":31.26,"h":5.7,"u":"https://www.youtube.com/watch?v=ySE2z6VbjWQ"},{"p":8,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":9,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":10,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":11,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":12,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":13,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":14,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":15,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":16,"x":28.99,"y":62.8,"w":42.1,"h":7.22,"u":"https://wa.me/5521997528743?text=Ol%C3%A1%20Natalia!%20Vi%20o%20roteiro%20das%20Maldivas%20e%20quero%20conversar."},{"p":16,"x":30.88,"y":71.62,"w":38.32,"h":7.22,"u":"https://instagram.com/umveraopordia"},{"p":16,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1},{"p":17,"x":6.56,"y":77.41,"w":42.86,"h":5.7,"u":"https://instagram.com/umveraopordia"},{"p":17,"x":5.55,"y":95.32,"w":16.14,"h":2.41,"g":1}];
+const book=document.getElementById('book');
+book.innerHTML=Array.from({length:N},(_,i)=>{
+  const a=LINKS.filter(l=>l.p===i).map(l=>{
+    const st=`left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%`;
+    return l.u?`<a href="${l.u}" target="_blank" rel="noopener" style="${st}" aria-label="Abrir link"></a>`
+              :`<a href="#" data-g="${l.g}" style="${st}" aria-label="Ir para a página ${l.g+1}"></a>`;
+  }).join('');
+  return `<div class="pg" data-density="soft"><img src="p/${String(i+1).padStart(2,'0')}.jpg" alt="Página ${i+1}" ${i>3?'loading="lazy"':''}>${a}</div>`;
+}).join('');
+const vw=innerWidth, vh=innerHeight-64-24, two=vw>=760;
+const pw=Math.floor(Math.min(two?(vw-48)/2:vw-24, vh/R));
+book.style.width=(two?pw*2:pw)+'px';
+const pf=new St.PageFlip(book,{width:pw,height:Math.round(pw*R),size:'fixed',showCover:true,usePortrait:!two,
+  mobileScrollSupport:false,maxShadowOpacity:.5,flippingTime:800,drawShadow:true});
+pf.loadFromHTML(book.querySelectorAll('.pg'));
+document.getElementById('load').remove();
+const n=document.getElementById('n'),pv=document.getElementById('pv'),nx=document.getElementById('nx');
+const upd=()=>{const i=pf.getCurrentPageIndex();n.textContent=(i+1)+' / '+N;pv.disabled=i===0;nx.disabled=i>=N-(two?2:1)};
+pf.on('flip',()=>{upd();hide()});upd();
+pv.onclick=()=>pf.flipPrev();nx.onclick=()=>pf.flipNext();
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pf.flipPrev();if(e.key==='ArrowRight')pf.flipNext()});
+book.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(a){e.preventDefault();pf.flip(+a.dataset.g)}});
+const h=document.getElementById('hint');const hide=()=>h.style.opacity=0;setTimeout(hide,5000);
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if((innerWidth>=760)!==two||Math.abs(innerHeight-64-24-vh)>120)location.reload()},400)});
+}
+</script>
+</body></html>
