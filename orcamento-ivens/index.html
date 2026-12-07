@@ -56,7 +56,7 @@ book.innerHTML=ORDER.map(i=>{
     return l.u?`<a href="${l.u}" target="_blank" rel="noopener" style="${st}" aria-label="Abrir link"></a>`
               :`<a href="#" data-g="${POS(l.g)}" style="${st}" aria-label="Ir para a página ${l.g+1}"></a>`;
   }).join('')+(HIDE[i]?`<div style="position:absolute;background:#363C38;left:${HIDE[i][0]}%;top:${HIDE[i][1]}%;width:${HIDE[i][2]}%;height:${HIDE[i][3]}%"></div>`:'')+(XTRA[i]?`<div class="xtra"><a class="ig" href="${XTRA[i][1]}" target="_blank" rel="noopener" ><span class="ic">${IG}</span>Instagram do ${XTRA[i][2]||'resort'}</a><a class="yt" href="${XTRA[i][0]}" target="_blank" rel="noopener" ><span class="ic">${YT}</span>Vídeo do ${XTRA[i][2]||'resort'}</a></div>`:'');
-  return `<div class="pg" data-density="soft"><img src="p/${String(i+1).padStart(2,'0')}.jpg?v=20261207i" alt="Página ${i+1}" ${i>3?'loading="lazy"':''}>${a}</div>`;
+  return `<div class="pg" data-density="soft"><img src="p/${String(i+1).padStart(2,'0')}.jpg?v=20261207j" alt="Página ${i+1}" ${i>3?'loading="lazy"':''}>${a}</div>`;
 }).join('');
 const pw=Math.floor(Math.min(two?(vw-48)/2:vw-24, vh/R));
 book.style.width=(two?pw*2:pw)+'px';
