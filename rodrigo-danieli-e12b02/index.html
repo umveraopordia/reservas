@@ -462,8 +462,8 @@ footer img{width:60px;display:block;margin:0 auto 10px}
      ci:"26 dez", cit:"14h", co:"28 dez", cot:"11h", room:"2 quartos Plenty, cama queen", board:"Café da manhã", res:"", voucher:"https://drive.google.com/file/d/1zcgfjbjex46oICvUJ_NwKiYA-mMwFdur/view"},
     {where:"Cape Town · centro", name:"City & Table Mountain Views Near The V&A (apartamento)", addr:"54 Keerom Street, apto 506, Cape Town CBD", maps:"54 Keerom Street, Cape Town City Centre, 8000, South Africa",
      ci:"28 dez", cit:"15h", co:"02 jan", cot:"até 10h", room:"Apartamento com vista para a cidade e a Table Mountain", board:"", res:"66893488", voucher:"https://drive.google.com/file/d/1RUH6LHok2WIfnwAoCCrrWlLstDvnakgH/view",
-     wa:"+27 78 220 1358",
-     notes:["Check-in e check-out automáticos, sem recepção.", "Na manhã de 28/12, o anfitrião envia as instruções de entrada.", "Podem sair cedo no dia 02/01 sem problema.", "Uma vaga de estacionamento incluída."]},
+     wa:"+27 78 220 1358", host:"Moya Properties",
+     notes:["Check-in e check-out automáticos, sem recepção.", "Na manhã de 28/12, o anfitrião envia as instruções de entrada.", "Podem sair cedo no dia 02/01 sem problema."]},
     {where:"Safári · Parque Nacional Pilanesberg", name:"Ivory Tree Game Lodge", addr:"Kgabo Drive, Bagatla Gate, Pilanesberg", maps:"Ivory Tree Game Lodge Pilanesberg",
      ci:"02 jan", cit:"", co:"04 jan", cot:"", room:"Danieli e Rodrigo: Luxury Suite com piscina privativa · Giovanna e Gabriella: Standard Room", board:"Pensão completa, lanches e chá · 3 game drives compartilhados", res:"", voucher:"https://drive.google.com/file/d/1bDMr9m00OPmzSXE6cDCWxt3TBQgVU-gy/view"},
     {where:"Ilhas Maurício · Grand Baie", name:"Canonnier Beachcomber Golf Resort & Spa", addr:"Coastal Road, Pointe aux Canonniers, Grand Baie", maps:"Canonnier Beachcomber Golf Resort & Spa Mauritius",
@@ -488,7 +488,7 @@ footer img{width:60px;display:block;margin:0 auto 10px}
     if (x.room){ m.appendChild(txt('Quarto', x.room, 'w2')); }
     if (x.board){ m.appendChild(txt('Regime', x.board, 'w2')); }
     if (x.res){ m.appendChild(cell('Nº da reserva', x.res, '', 'w2')); }
-    if (x.wa){ var w = t('div','w2'); w.appendChild(t('small',null,'WhatsApp do anfitrião')); var wl = t('a','t',x.wa + ' ↗'); wl.href = 'https://wa.me/' + x.wa.replace(/\D/g,''); wl.target = '_blank'; wl.rel = 'noopener'; wl.style.display = 'block'; w.appendChild(wl); m.appendChild(w); }
+    if (x.wa){ var w = t('div','w2'); w.appendChild(t('small',null,'WhatsApp do anfitrião' + (x.host ? ' · ' + x.host : ''))); var wl = t('a','t',x.wa + ' ↗'); wl.href = 'https://wa.me/' + x.wa.replace(/\D/g,''); wl.target = '_blank'; wl.rel = 'noopener'; wl.style.display = 'block'; w.appendChild(wl); m.appendChild(w); }
     if (x.notes){ var b = t('div','w2'); b.appendChild(t('small',null,'Bom saber')); var ul = t('ul','t'); ul.style.margin = '4px 0 0'; ul.style.paddingLeft = '18px'; x.notes.forEach(function(n){ ul.appendChild(t('li',null,n)); }); b.appendChild(ul); m.appendChild(b); }
     a.appendChild(m); box.appendChild(a);
   });
