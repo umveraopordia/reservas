@@ -6,6 +6,7 @@ paginas_app("africa-do-sul" ou "maldivas", solo=False) devolve [(id, html), (id,
 import os
 LINK = {"africa-do-sul": "https://reservas.umveraopordia.com.br/exemplo-ana-pedro/",
         "maldivas": "https://reservas.umveraopordia.com.br/exemplo-maldivas/"}
+NOME = {"africa-do-sul": "África 26|27", "maldivas": "Maldivas 27"}   # nome embaixo do ícone (Nat, 28/12/2026)
 EXTRA = {"africa-do-sul": "Vouchers e bilhetes", "maldivas": "Traslados"}
 
 def paginas_app(destino, solo=False):
@@ -13,7 +14,7 @@ def paginas_app(destino, solo=False):
               if not os.path.exists(os.path.join("img", a))]
     if faltam: print("⚠️  FALTAM em img/ (repositório reservas, assets/kit-pdf/):", ", ".join(faltam))
     u = LINK[destino]
-    ponto = lambda t, x: (f'<div style="margin-top:28px"><div class="serif" style="font-size:42px;color:var(--amarelo);line-height:1.05">{t}</div>'
+    ponto = lambda t, x: (f'<div style="margin-top:24px"><div class="serif" style="font-size:42px;color:var(--amarelo);line-height:1.05">{t}</div>'
                           f'<div style="font-size:26px;line-height:1.34;margin-top:6px">{x}</div></div>')
     p1 = ('<div class="z" style="padding:56px 48px 0"><div class="eyb">Depois da reserva</div>'
           '<h2 class="title" style="font-size:74px;margin:8px 150px 0 0;white-space:nowrap">O app da sua viagem</h2>'
@@ -21,8 +22,8 @@ def paginas_app(destino, solo=False):
           '<div style="display:flex;gap:38px;margin-top:28px;align-items:flex-start">'
           f'<a href="{u}" style="display:block;flex:none;width:316px;background:#121412;border:2px solid #6b716c;border-radius:50px;padding:12px">'
           f'<img src="img/app-{destino}-tela.jpg" style="display:block;width:100%;border-radius:38px"></a>'
-          '<div style="flex:1;padding-top:6px"><div style="display:flex;align-items:center;gap:20px">'
-          '<img src="img/app-icone.png" style="width:104px;height:104px;border-radius:24px;display:block">'
+          '<div style="flex:1;padding-top:6px"><div style="display:flex;align-items:center;gap:18px">'
+          f'<div style="flex:none;width:136px;text-align:center"><img src="img/app-icone.png" style="width:112px;height:112px;border-radius:26px;display:block;margin:0 auto"><div style="font-size:23px;font-weight:500;line-height:1.2;margin-top:8px;white-space:nowrap">{NOME[destino]}</div></div>'
           '<div style="font-size:27px;font-weight:600;line-height:1.25">Um ícone na tela do celular</div></div>'
           + ponto("Tudo à mão", "Voos, hotéis, traslados, roteiro dia a dia e vouchers.")
           + ponto("Até sem internet", "Depois de aberto uma vez, dá para consultar a viagem sem sinal.")
