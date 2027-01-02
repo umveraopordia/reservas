@@ -189,6 +189,65 @@ footer img{width:60px;display:block;margin:0 auto 10px}
   </div></div>
 </div>
 <main class="wrap">
+  <!-- PROXIMO-VOO inicio: tirar em 04/01/2027, com os arquivos embarque-* -->
+  <style>
+  #proximo-voo{margin-top:28px;margin-bottom:28px;background:var(--verde2);border:2px solid var(--amarelo);border-radius:18px;padding:clamp(20px,4vw,30px)}
+  #proximo-voo h2{font-size:clamp(34px,6vw,48px);color:var(--amarelo);margin-top:6px}
+  #proximo-voo .meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:600px){#proximo-voo .meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pv-t{margin:22px 0 10px}
+  .pv-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  @media (max-width:600px){.pv-g{grid-template-columns:minmax(0,1fr)}}
+  .pv-c{background:var(--verde3);border-radius:14px;overflow:hidden}
+  .pv-c summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+  .pv-c summary::-webkit-details-marker{display:none}
+  .pv-c summary:focus-visible{outline:2px solid var(--amarelo);outline-offset:-2px;border-radius:14px}
+  .pv-c b{display:block;font-size:16px;line-height:1.3}
+  .pv-c small{font-size:12px;color:var(--creme-2)}
+  .pv-c i{font-style:normal;font-size:12px;font-weight:700;color:var(--amarelo);white-space:nowrap}
+  .pv-c[open] i{font-size:0}.pv-c[open] i::after{content:"Fechar";font-size:12px}
+  .pv-b{display:flex;justify-content:center;margin:14px 16px 16px}
+  .pv-c img{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+  </style>
+  <section id="proximo-voo">
+    <span class="eyb">Próximos voos · domingo, 3 de janeiro</span>
+    <h2>Cartões de embarque</h2>
+    <p style="margin:10px 0 0">O check-in de vocês está feito nos dois voos. Cada um tem dois cartões: um para Guarulhos e outro para Cape Town.</p>
+    <div class="box dark" style="margin-top:18px;border:2px solid var(--amarelo);background:var(--verde3)">
+      <div class="lab">Atenção ao peso das malas</div>
+      <p style="margin:0 0 8px;font-size:20px;line-height:1.35;font-weight:700">Montem as malas com até 20 kg na despachada e até 8 kg na mão, por pessoa</p>
+      <p style="margin:0">Nestes dois voos, a LATAM aceita 1 mala de 23 kg por pessoa. Mas o voo para o safári, em 09/01, é da Airlink, que tem o menor limite da viagem.</p>
+    </div>
+    <p class="pv-t"><b>Baixem agora, enquanto têm internet.</b> Toquem no nome, depois em “Baixar cartão”, e confiram se ele ficou salvo no celular. Outra opção é tirar um print.</p>
+    <h3 style="margin:26px 0 0">1. Navegantes → São Paulo · LA3527</h3>
+    <div class="meta">
+      <div><small>Embarque</small><div class="v">13:25</div></div>
+      <div><small>Fim do embarque</small><div class="v">13:45</div></div>
+      <div><small>Partida</small><div class="v">14:15</div></div>
+      <div><small>Terminal e portão</small><div class="v">1 · 1</div></div>
+    </div>
+    <div class="pv-g" style="margin-top:14px">
+      <details class="pv-c"><summary><span><b>Volnei</b><small>Assento 25E · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la3527-volnei.png" alt="Cartão de embarque de Volnei, voo LA3527, assento 25E, com QR code"><a class="pill solid pv-b" href="embarque-la3527-volnei.pdf" download="Cartao de embarque LA3527 - Volnei.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Gisele</b><small>Assento 25C · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la3527-gisele.png" alt="Cartão de embarque de Gisele, voo LA3527, assento 25C, com QR code"><a class="pill solid pv-b" href="embarque-la3527-gisele.pdf" download="Cartao de embarque LA3527 - Gisele.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Caio</b><small>Assento 25D · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la3527-caio.png" alt="Cartão de embarque de Caio, voo LA3527, assento 25D, com QR code"><a class="pill solid pv-b" href="embarque-la3527-caio.pdf" download="Cartao de embarque LA3527 - Caio.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Pedro</b><small>Assento 25A · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la3527-pedro.png" alt="Cartão de embarque de Pedro, voo LA3527, assento 25A, com QR code"><a class="pill solid pv-b" href="embarque-la3527-pedro.pdf" download="Cartao de embarque LA3527 - Pedro.pdf">Baixar cartão</a></details>
+    </div>
+    <h3 style="margin:30px 0 0">2. São Paulo → Cape Town · LA8060</h3>
+    <div class="meta">
+      <div><small>Embarque</small><div class="v">22:30</div></div>
+      <div><small>Fim do embarque</small><div class="v">22:50</div></div>
+      <div><small>Partida</small><div class="v">23:20</div></div>
+      <div><small>Terminal</small><div class="v">T3</div></div>
+    </div>
+    <div class="pv-g" style="margin-top:14px">
+      <details class="pv-c"><summary><span><b>Volnei</b><small>Assento 39F · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la8060-volnei.png" alt="Cartão de embarque de Volnei, voo LA8060, assento 39F, com QR code"><a class="pill solid pv-b" href="embarque-la8060-volnei.pdf" download="Cartao de embarque LA8060 - Volnei.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Gisele</b><small>Assento 39C · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la8060-gisele.png" alt="Cartão de embarque de Gisele, voo LA8060, assento 39C, com QR code"><a class="pill solid pv-b" href="embarque-la8060-gisele.pdf" download="Cartao de embarque LA8060 - Gisele.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Caio</b><small>Assento 39D · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la8060-caio.png" alt="Cartão de embarque de Caio, voo LA8060, assento 39D, com QR code"><a class="pill solid pv-b" href="embarque-la8060-caio.pdf" download="Cartao de embarque LA8060 - Caio.pdf">Baixar cartão</a></details>
+      <details class="pv-c"><summary><span><b>Pedro</b><small>Assento 39A · MUSGCA</small></span><i>Abrir cartão</i></summary><img src="embarque-la8060-pedro.png" alt="Cartão de embarque de Pedro, voo LA8060, assento 39A, com QR code"><a class="pill solid pv-b" href="embarque-la8060-pedro.pdf" download="Cartao de embarque LA8060 - Pedro.pdf">Baixar cartão</a></details>
+    </div>
+    <p class="foot">Levem o passaporte original em mãos. Power bank só na cabine, nunca na mala despachada. Em Guarulhos, o portão ainda não saiu: confiram nos monitores do aeroporto. Passem pela segurança no Terminal 3; se o portão começar com 2, o embarque é pelo Terminal 2.</p>
+  </section>
+  <!-- PROXIMO-VOO fim -->
   <div class="facts">
     <div class="fact"><b id="countdown">—</b><span id="countdown-label">dias para o embarque</span></div>
     <div class="fact"><b>9</b><span>noites</span></div>
